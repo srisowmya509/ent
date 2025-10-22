@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unicart Landing Page</title>
+<style>
+body {margin:0; font-family:'Segoe UI',sans-serif; background:#f5f5f5;}
+header {background:#ff6f61; color:#fff; padding:80px 20px; text-align:center;}
+header h1 {font-size:48px; margin:0;}
+header p {font-size:20px; margin:15px 0;}
+button.cta {background:#fff; color:#ff6f61; padding:10px 20px; border:none; border-radius:6px; font-weight:bold; cursor:pointer;}
+button.cta:hover {background:#ffeaea;}
+section {padding:50px 20px; max-width:1200px; margin:0 auto;}
+h2 {text-align:center; margin-bottom:40px; color:#333;}
+.cards {display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+.card {background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:20px; text-align:center; width:260px;}
+.card h3 {margin:10px 0 5px;}
+.card p {margin:5px 0; color:#555;}
+button {background:#ff6f61; color:#fff; border:none; padding:10px 15px; border-radius:6px; cursor:pointer;}
+button:hover {background:#ff3b2e;}
+.cart {position:fixed; top:20px; right:20px; background:#fff; padding:15px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+.cart-item {border-bottom:1px solid #ddd; padding:5px 0;}
+.contact, .social {text-align:center; margin-top:30px;}
+.social a {margin:0 10px; text-decoration:none; color:#ff6f61; font-weight:bold;}
+.social a:hover {color:#ff3b2e;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Unicart</h1>
+<p>Empowering Local Artisans & Homemakers Across India</p>
+<button class="cta" onclick="alert('Request a Demo form coming soon!')">Request Demo</button>
+</header>
+
+<section>
+<h2>Products</h2>
+<div class="cards" id="products">
+    <div class="card"><h3>Clay Pot</h3><p>By Ravi Kumar</p><p>Rs 500</p><button onclick="addToCart('Clay Pot',500)">Add to Cart</button></div>
+    <div class="card"><h3>Kutch Textile</h3><p>By Meera Joshi</p><p>Rs 1200</p><button onclick="addToCart('Kutch Textile',1200)">Add to Cart</button></div>
+    <div class="card"><h3>Cashew Cookies</h3><p>By Sanjay Fernandes</p><p>Rs 250</p><button onclick="addToCart('Cashew Cookies',250)">Add to Cart</button></div>
+    <div class="card"><h3>Handmade Basket</h3><p>By Ravi Kumar</p><p>Rs 700</p><button onclick="addToCart('Handmade Basket',700)">Add to Cart</button></div>
+    <div class="card"><h3>Silk Scarf</h3><p>By Meera Joshi</p><p>Rs 900</p><button onclick="addToCart('Silk Scarf',900)">Add to Cart</button></div>
+    <div class="card"><h3>Almond Cookies</h3><p>By Sanjay Fernandes</p><p>Rs 300</p><button onclick="addToCart('Almond Cookies',300)">Add to Cart</button></div>
+</div>
+</section>
+
+<section>
+<h2>Artisan Profiles</h2>
+<div class="cards">
+    <div class="card"><h3>Ravi Kumar</h3><p>Clay Pottery & Baskets</p><p>Jaipur, Rajasthan</p></div>
+    <div class="card"><h3>Meera Joshi</h3><p>Handloom Textiles & Scarves</p><p>Bhuj, Gujarat</p></div>
+    <div class="card"><h3>Sanjay Fernandes</h3><p>Cashew & Almond Snacks</p><p>Goa</p></div>
+</div>
+</section>
+
+<section>
+<h2>Success Stories</h2>
+<div class="cards">
+    <div class="card"><h3>Ravi Kumar</h3><p>"Thanks to Unicart, my clay pots and baskets reach buyers nationwide. Income doubled!"</p></div>
+    <div class="card"><h3>Meera Joshi</h3><p>"Unicart helped me sell handloom textiles and silk scarves online. Proud of my craft!"</p></div>
+    <div class="card"><h3>Sanjay Fernandes</h3><p>"My cashew and almond cookies are loved across India. Unicart made it possible!"</p></div>
+</div>
+</section>
+
+<section class="contact">
+<h2>Contact Us</h2>
+<p>Email: support@unicart.com | Phone: +91 9876543210</p>
+<div class="social">
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">LinkedIn</a>
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Cart</h3>
+<div id="cartItems"></div>
+<p><strong>Total: Rs <span id="cartTotal">0</span></strong></p>
+<button onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+let cart = [];
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+function updateCart(){
+    const cartDiv = document.getElementById('cartItems');
+    cartDiv.innerHTML = '';
+    let total = 0;
+    cart.forEach(item => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerText = `${item.name} - Rs ${item.price}`;
+        cartDiv.appendChild(div);
+    });
+    document.getElementById('cartTotal').innerText = total;
+}
+function checkout(){
+    if(cart.length===0){alert('Cart is empty!'); return;}
+    alert('Checkout successful! Total: Rs '+document.getElementById('cartTotal').innerText);
+    cart=[];
+    updateCart();
+}
+</script>
+
+</body>
+</html>
+
+
